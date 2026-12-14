@@ -44,11 +44,21 @@ def main():
     while True:
         print("\n--- HỆ THỐNG ĐẶT MÓN CĂN TIN ---")
         print("1. Xem thực đơn")
+        print("2. Thêm món vào giỏ hàng")
         print("0. Thoát")
         lua_chon = input("Chọn chức năng: ").strip()
 
         if lua_chon == "1":
             hien_thi_menu()
+        elif lua_chon == "2":
+            hien_thi_menu()
+            ma_mon = input("Nhập mã món muốn đặt: ").strip()
+            try:
+                so_luong = int(input("Nhập số lượng: ").strip())
+            except ValueError:
+                print("Số lượng phải là số nguyên hợp lệ.")
+                continue
+            print(them_vao_gio(ma_mon, so_luong))
         elif lua_chon == "0":
             print("Cảm ơn bạn đã sử dụng hệ thống!")
             break
