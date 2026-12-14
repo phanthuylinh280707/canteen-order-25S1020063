@@ -96,6 +96,7 @@ def main():
         print("1. Xem thực đơn")
         print("2. Thêm món vào giỏ hàng")
         print("3. Xem giỏ hàng")
+        print("4. Thanh toán")
         print("0. Thoát")
         lua_chon = input("Chọn chức năng: ").strip()
 
@@ -112,6 +113,17 @@ def main():
             print(them_vao_gio(ma_mon, so_luong))
         elif lua_chon == "3":
             xem_gio_hang()
+        elif lua_chon == "4":
+            if not gio_hang:
+                print("Giỏ hàng trống, vui lòng thêm món trước khi thanh toán.")
+                continue
+            xem_gio_hang()
+            try:
+                tien_khach_dua = int(input("Nhập số tiền khách đưa (VNĐ): ").strip())
+            except ValueError:
+                print("Số tiền phải là số nguyên hợp lệ.")
+                continue
+            print(thanh_toan(tien_khach_dua))
         elif lua_chon == "0":
             print("Cảm ơn bạn đã sử dụng hệ thống!")
             break
