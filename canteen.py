@@ -74,6 +74,7 @@ def main():
         print("\n--- HỆ THỐNG ĐẶT MÓN CĂN TIN ---")
         print("1. Xem thực đơn")
         print("2. Thêm món vào giỏ hàng")
+        print("3. Xem giỏ hàng")
         print("0. Thoát")
         lua_chon = input("Chọn chức năng: ").strip()
 
@@ -88,6 +89,8 @@ def main():
                 print("Số lượng phải là số nguyên hợp lệ.")
                 continue
             print(them_vao_gio(ma_mon, so_luong))
+        elif lua_chon == "3":
+            xem_gio_hang()
         elif lua_chon == "0":
             print("Cảm ơn bạn đã sử dụng hệ thống!")
             break
