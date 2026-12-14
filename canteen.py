@@ -21,6 +21,24 @@ def hien_thi_menu():
     print("=" * 38)
 
 
+def them_vao_gio(ma_mon, so_luong):
+    """Kiểm tra hợp lệ và thêm món ăn vào giỏ hàng."""
+    ma_mon = ma_mon.strip().upper()
+    if so_luong <= 0:
+        return "Số lượng phải lớn hơn 0."
+
+    if ma_mon not in danh_sach_mon:
+        return f"Mã món '{ma_mon}' không tồn tại trong thực đơn."
+
+    if ma_mon in gio_hang:
+        gio_hang[ma_mon] += so_luong
+    else:
+        gio_hang[ma_mon] = so_luong
+
+    ten_mon = danh_sach_mon[ma_mon]["ten"]
+    return f"Đã thêm {so_luong} phần '{ten_mon}' vào giỏ hàng."
+
+
 def main():
     """Vòng lặp chính của chương trình đặt món căn tin."""
     while True:
