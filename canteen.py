@@ -39,6 +39,35 @@ def them_vao_gio(ma_mon, so_luong):
     return f"Đã thêm {so_luong} phần '{ten_mon}' vào giỏ hàng."
 
 
+def tinh_tong_tien():
+    """Tính tổng tiền các món hiện có trong giỏ hàng."""
+    tong = 0
+    for ma_mon, so_luong in gio_hang.items():
+        tong += danh_sach_mon[ma_mon]["gia"] * so_luong
+    return tong
+
+
+def xem_gio_hang():
+    """Hiển thị chi tiết các món ăn và tổng tiền trong giỏ hàng."""
+    if not gio_hang:
+        print("\nGiỏ hàng hiện đang trống.")
+        return
+
+    print("\n=============== GIỎ HÀNG CỦA BẠN ===============")
+    print(f"{'Mã':<6}{'Tên món':<18}{'SL':>4}{'Đơn giá':>10}{'Thành tiền':>12}")
+    print("-" * 50)
+    for ma_mon, so_luong in gio_hang.items():
+        mon = danh_sach_mon[ma_mon]
+        thanh_tien = mon["gia"] * so_luong
+        print(
+            f"{ma_mon:<6}{mon['ten']:<18}{so_luong:>4}"
+            f"{mon['gia']:>10,}{thanh_tien:>12,}"
+        )
+    print("-" * 50)
+    print(f"{'TỔNG CỘNG:':<38}{tinh_tong_tien():>12,} VNĐ")
+    print("=" * 50)
+
+
 def main():
     """Vòng lặp chính của chương trình đặt món căn tin."""
     while True:
