@@ -68,6 +68,27 @@ def xem_gio_hang():
     print("=" * 50)
 
 
+def thanh_toan(tien_khach_dua):
+    """Xử lý thanh toán, tính tiền thừa, in hóa đơn và làm trống giỏ hàng."""
+    if not gio_hang:
+        return "Giỏ hàng trống, không thể thanh toán."
+
+    tong_tien = tinh_tong_tien()
+    if tien_khach_dua < tong_tien:
+        thieu = tong_tien - tien_khach_dua
+        return f"Số tiền không đủ. Còn thiếu {thieu:,} VNĐ."
+
+    tien_thua = tien_khach_dua - tong_tien
+    print("\n================ HÓA ĐƠN THANH TOÁN ================")
+    xem_gio_hang()
+    print(f"Tiền khách đưa : {tien_khach_dua:,} VNĐ")
+    print(f"Tiền thừa      : {tien_thua:,} VNĐ")
+    print("====================================================")
+
+    gio_hang.clear()
+    return "Thanh toán thành công! Cảm ơn quý khách."
+
+
 def main():
     """Vòng lặp chính của chương trình đặt món căn tin."""
     while True:
